@@ -128,6 +128,22 @@ public class Client {
 	public void setCreatedDate(String createdDate) {
 		this.createdDate = createdDate;
 	}
+	public Client(@NotEmpty(message = "orgName is required") String orgName,
+			@NotEmpty(message = "personName is required") String personName,
+			@NotEmpty(message = "email is required") String email,
+			@NotEmpty(message = "industry is required") String industry, String phone, String site, String address,
+			String notes, @NotEmpty(message = "status is required") Boolean active) {
+		super();
+		this.orgName = orgName;
+		this.personName = personName;
+		this.email = email;
+		this.industry = industry;
+		this.phone = phone;
+		this.site = site;
+		this.address = address;
+		this.notes = notes;
+		this.active = active;
+	}
 	
 	
 }

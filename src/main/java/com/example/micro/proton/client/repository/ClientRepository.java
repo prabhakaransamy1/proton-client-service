@@ -7,4 +7,6 @@ import com.example.micro.proton.client.model.Client;
 @Repository
 public interface ClientRepository extends MongoRepository<Client, String> {
 
+	boolean existsByEmail(String email);
+
 }
