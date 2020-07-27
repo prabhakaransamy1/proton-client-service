@@ -3,6 +3,9 @@ package com.example.micro.proton.client.response;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+
+import com.example.micro.proton.client.model.Client;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -52,7 +55,8 @@ public class Response {
 
 	public void setResult(List result) {
 		this.result = result;
-	}	
+	}
+
 	
 }
 

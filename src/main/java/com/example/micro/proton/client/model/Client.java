@@ -23,14 +23,11 @@ public class Client {
 	private String site;
 	private String address;
 	private String notes;
-	@NotEmpty(message = "status is required")
-	private Boolean active;
+	private String status;
 	private String lastModifiedBy;
 	@DateTimeFormat(pattern = "MM/dd/yyyy HH:mm:ss")
 	private String lastModifiedDate;
-	@NotEmpty(message = "createdBy is required")
 	private String createdBy;
-	@NotEmpty(message = "createdDate is required")
 	@DateTimeFormat(pattern = "MM/dd/yyyy HH:mm:ss")
 	private String createdDate;
 	
@@ -98,11 +95,12 @@ public class Client {
 	public void setNotes(String notes) {
 		this.notes = notes;
 	}
-	public Boolean getActive() {
-		return active;
+	
+	public String getStatus() {
+		return status;
 	}
-	public void setActive(Boolean active) {
-		this.active = active;
+	public void setStatus(String status) {
+		this.status = status;
 	}
 	public String getLastModifiedBy() {
 		return lastModifiedBy;
@@ -132,7 +130,7 @@ public class Client {
 			@NotEmpty(message = "personName is required") String personName,
 			@NotEmpty(message = "email is required") String email,
 			@NotEmpty(message = "industry is required") String industry, String phone, String site, String address,
-			String notes, @NotEmpty(message = "status is required") Boolean active) {
+			String notes, String status) {
 		super();
 		this.orgName = orgName;
 		this.personName = personName;
@@ -142,7 +140,7 @@ public class Client {
 		this.site = site;
 		this.address = address;
 		this.notes = notes;
-		this.active = active;
+		this.status = status;
 	}
 	
 	

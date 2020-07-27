@@ -13,6 +13,9 @@ import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,7 +26,6 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.example.micro.proton.client.base.BaseLoggerController;
 import com.example.micro.proton.client.model.Client;
 import com.example.micro.proton.client.repository.ClientRepository;
@@ -38,6 +40,8 @@ import com.example.micro.proton.client.response.Response;
 public class ClientController extends BaseLoggerController{
 	@Autowired
 	ClientRepository clientRepository;
+	@Autowired
+	MongoTemplate mongoTemplate;
 	
 	
 	@PostMapping("/clientadd") 
@@ -56,23 +60,27 @@ public class ClientController extends BaseLoggerController{
 									clientRequest.getSite(),
 									clientRequest.getAddress(),
 									clientRequest.getNotes(),
-									clientRequest.getActive());
+									clientRequest.getStatus());
 //		UserDetails loggedInUser = (UserDetails)SecurityContextHolder.getContext().getAuthentication().getPrincipal();	
 //		User useradd = userRepository.findByUsernameAndPassword(loggedInUser.getUsername(), loggedInUser.getPassword());
-		
+		String status = "active";
+		if(client.getStatus().equals(status)){
+			
 		String time = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss").format(Calendar.getInstance().getTime());
 		client.setCreatedDate(time);
 //		client.setCreated_by(useradd.getId());
 		clientRepository.save(client);
-
 		return ResponseEntity.ok(client);
+		}
+		return ResponseEntity.ok("Permission restricted");
 		
 		}
 	@RequestMapping(path = "/deleteclient", method = RequestMethod.DELETE)
-	public String deleteClient(@RequestParam(name = "id") String id) {
+	public String deleteClient1(@RequestParam(name = "id") String id) {
 		clientRepository.deleteById(id);
 		return "Client deleted succesfully";
 	}
+	
 	@GetMapping("/clientlist")
 	@ResponseBody
 	public Map<String, List<Client>> details(HttpServletResponse list1) {
@@ -81,7 +89,31 @@ public class ClientController extends BaseLoggerController{
 		clientPage = clientRepository.findAll();
 		list.put("data",clientPage);
 		return list;
-	}	
+	}
+	@GetMapping("/{client}")
+	public ResponseEntity<Object> getClientByFilter(@Valid @PathVariable("client") String orgName,@Valid @PathVariable("client") String personName,@Valid @PathVariable("client") String email,@Valid @PathVariable("client") String industry){
+					 List<Client> client = clientRepository.findByOrgNameIgnoreCaseContainingOrPersonNameIgnoreCaseContainingOrEmailIgnoreCaseContainingOrIndustryIgnoreCaseContaining(orgName, personName, email,industry);
+					 if(client.isEmpty()) {
+						 return ResponseEntity
+								 .badRequest()
+								 .body(new MessageResponse("Error:Search again!","FAILURE"));	
+							
+						}
+					 return ResponseEntity.ok(client);
+				 }
+	@GetMapping("/pageable")
+	public ResponseEntity<Object> getPageBySort(Pageable pageable){
+					 Page<Client> client = clientRepository.findAll(pageable);
+					 if(client.isEmpty()) {
+						 return ResponseEntity
+								 .badRequest()
+								 .body(new MessageResponse("Error:Search again!","FAILURE"));	
+							
+						}
+					 return ResponseEntity.ok(client);
+				 }
+	
+	
 	@GetMapping("/clientdetail/{id}")
 	@ResponseBody
 	 public Object getClient(@PathVariable String id) {
@@ -116,7 +148,7 @@ public class ClientController extends BaseLoggerController{
 //		userlist.setLast_modified_by(userdata.getId());
 		clientlist.setLastModifiedDate(datatimes);
 		clientRepository.save(clientlist);
-		if(client.getActive()) {
+		if(client.getStatus().equals("active")) {
 			return response("Client updated successfully ", clientlist);
 		}
 		return response("Your status is inactive");

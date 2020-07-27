@@ -19,14 +19,11 @@ public class ClientRequest {
 	private String site;
 	private String address;
 	private String notes;
-	@NotEmpty(message = "status is required")
-	private Boolean active;
+	private String status;
 	private String lastModifiedBy;
 	@DateTimeFormat(pattern = "MM/dd/yyyy HH:mm:ss")
 	private String lastModifiedDate;
-	@NotEmpty(message = "createdBy is required")
 	private String createdBy;
-	@NotEmpty(message = "createdDate is required")
 	@DateTimeFormat(pattern = "MM/dd/yyyy HH:mm:ss")
 	private String createdDate;
 	
@@ -85,11 +82,12 @@ public class ClientRequest {
 	public void setNotes(String notes) {
 		this.notes = notes;
 	}
-	public Boolean getActive() {
-		return active;
+	
+	public String getStatus() {
+		return status;
 	}
-	public void setActive(Boolean active) {
-		this.active = active;
+	public void setStatus(String status) {
+		this.status = status;
 	}
 	public String getLastModifiedBy() {
 		return lastModifiedBy;
