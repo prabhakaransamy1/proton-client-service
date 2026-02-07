@@ -1,35 +1,54 @@
 package com.example.micro.proton.client.model;
 
-import javax.validation.constraints.NotEmpty;
+import java.util.Date;
+import java.util.regex.Matcher;
 
+import javax.validation.constraints.Email;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.Pattern;
+import javax.validation.constraints.Size;
+
+import org.springframework.beans.factory.annotation.Value;
+//import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.format.annotation.DateTimeFormat;
+
+
 @Document(collection = "pt_client")
 public class Client {
 	@Id
 	private String id;
-	@NotEmpty(message = "oid is required")
+	//@NotEmpty(message = "oid is required")
 	private String oid;
-	@NotEmpty(message = "orgName is required")
+	//@NotEmpty(message = "orgName is required")
+	//@Size(min = 3, max = 15, message = "orgname should be in minimum 3 characters")
 	private String orgName;
-	@NotEmpty(message = "personName is required")
+	//@NotEmpty(message = "personName is required")
+	//@Size(min = 3, max = 15,message = "personname should be in minimum 3 characters")
 	private String personName;
-	@NotEmpty(message = "email is required")
+	//@NotEmpty(message = "email is required")
+	//@Email(message = "Email should be valid")
 	private String email;
-	@NotEmpty(message = "industry is required")
+	////@NotEmpty(message = "industry is required")
+	//@Size(min = 1, max = 60, message = "industry should be in minimum 1 character" )
 	private String industry;
+	//////@Size(min = 6, max = 12,message = "phone number should be in minimum 6 character and maximum 12 character")
+	//@Pattern(regexp="([+,\\d]{10,12})" ,message="phone should be in number format")
 	private String phone;
+	//@Pattern(regexp = "((ftp|http|https):\\/\\/)?(www.)?(?!.*(ftp|http|https|www.))[a-zA-Z0-9_-]+(\\."
+		//	+ "[a-zA-Z]+)+((\\/)[\\w#]+)*(\\/\\w+\\?[a-zA-Z0-9_]"
+		//	+ "+=\\w+(&[a-zA-Z0-9_]+=\\w+)*)?$",message="site should be in www.xxxx.com or www.xxxxx.in format")
 	private String site;
+	//@Size(min = 15, max = 60 ,message = "Address should be minimum 15 characters")
 	private String address;
+	////@Size(min = 3, max = 15)
 	private String notes;
-	private String status;
+	//@Value("${status.enabled:true}")
+	private boolean status = true; 
 	private String lastModifiedBy;
-	@DateTimeFormat(pattern = "MM/dd/yyyy HH:mm:ss")
-	private String lastModifiedDate;
+	private Date lastModifiedDate;
+	private Date createdDate;
 	private String createdBy;
-	@DateTimeFormat(pattern = "MM/dd/yyyy HH:mm:ss")
-	private String createdDate;
 	
 	
 	public Client() {
@@ -96,10 +115,10 @@ public class Client {
 		this.notes = notes;
 	}
 	
-	public String getStatus() {
+	public boolean isStatus() {
 		return status;
 	}
-	public void setStatus(String status) {
+	public void setStatus(boolean status) {
 		this.status = status;
 	}
 	public String getLastModifiedBy() {
@@ -108,11 +127,18 @@ public class Client {
 	public void setLastModifiedBy(String lastModifiedBy) {
 		this.lastModifiedBy = lastModifiedBy;
 	}
-	public String getLastModifiedDate() {
+	
+	public Date getLastModifiedDate() {
 		return lastModifiedDate;
 	}
-	public void setLastModifiedDate(String lastModifiedDate) {
+	public void setLastModifiedDate(Date lastModifiedDate) {
 		this.lastModifiedDate = lastModifiedDate;
+	}
+	public Date getCreatedDate() {
+		return createdDate;
+	}
+	public void setCreatedDate(Date createdDate) {
+		this.createdDate = createdDate;
 	}
 	public String getCreatedBy() {
 		return createdBy;
@@ -120,17 +146,12 @@ public class Client {
 	public void setCreatedBy(String createdBy) {
 		this.createdBy = createdBy;
 	}
-	public String getCreatedDate() {
-		return createdDate;
-	}
-	public void setCreatedDate(String createdDate) {
-		this.createdDate = createdDate;
-	}
+	
 	public Client(@NotEmpty(message = "orgName is required") String orgName,
 			@NotEmpty(message = "personName is required") String personName,
 			@NotEmpty(message = "email is required") String email,
 			@NotEmpty(message = "industry is required") String industry, String phone, String site, String address,
-			String notes, String status) {
+			String notes, boolean status) {
 		super();
 		this.orgName = orgName;
 		this.personName = personName;
@@ -141,6 +162,17 @@ public class Client {
 		this.address = address;
 		this.notes = notes;
 		this.status = status;
+	}
+	public Client(int i, String string) {
+		// TODO Auto-generated constructor stub
+	}
+	public boolean isEmpty() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+	public void setPhone(Matcher matcher) {
+		// TODO Auto-generated method stub
+		
 	}
 	
 	

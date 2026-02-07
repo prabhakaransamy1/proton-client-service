@@ -1,7 +1,7 @@
 package com.example.micro.proton.client.response;
 
-public class MessageResponse <Result>{
-	private Result result;
+public class MessageResponse {
+	
 	private String message;
 	private String status; 
 	
@@ -27,16 +27,12 @@ public class MessageResponse <Result>{
 		return status;
 	}
 
-	public static void setStatus(String status) {
+	public void setStatus(String status) {
+		this.status = status;
 	}
 
-	public Result getResult() {
-		return result;
-	}
+	
 
-	public void setResult(Result result) {
-		this.result = result;
-	}
 
 }
 
